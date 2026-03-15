@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_self">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Maya · I love you, I'm sorry</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+  <style>
+    * { scroll-behavior: smooth; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: #fef7f9;
+      position: relative;
+      font-size: 1.2rem;
+    }
+    /* I LOVE YOU MAYA BACKGROUND – floating romantic text */
+    .i-love-you-maya-bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.2;
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      color: #ff95a8;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+    .i-love-you-maya-bg span {
+      display: inline-block;
+      font-size: clamp(2.5rem, 9vw, 6.5rem);
+      margin: 0.8rem 1.2rem;
+      animation: floatWord 12s infinite alternate ease-in-out;
+      transform-origin: center;
+      white-space: nowrap;
+      text-shadow: 0 0 15px rgba(255, 150, 180, 0.7);
+    }
+    @keyframes floatWord {
+      0% { transform: translateY(0px) rotate(-2deg); opacity: 0.2; }
+      50% { transform: translateY(-30px) rotate(2deg); opacity: 0.5; }
+      100% { transform: translateY(20px) rotate(-1deg); opacity: 0.25; }
+    }
+    .i-love-you-maya-bg span:nth-child(odd) { animation-duration: 14s; }
+    .i-love-you-maya-bg span:nth-child(3n) { animation-duration: 18s; color: #ffb9c9; }
+    .i-love-you-maya-bg span:nth-child(5n+2) { animation-duration: 22s; color: #f5acb8; }
+    
+    .glass-card-deep {
+      background: rgba(255, 255, 240, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+    .heartbeat {
+      animation: heartbeat 1.8s infinite;
+    }
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      35% { transform: scale(1); }
+      45% { transform: scale(1.05); }
+      55% { transform: scale(1); }
+      100% { transform: scale(1); }
+    }
+    .confetti {
+      position: fixed;
+      top: -20px;
+      width: 12px;
+      height: 12px;
+      background: #ff9bb6;
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    }
+    .profile-placeholder {
+      background: linear-gradient(145deg, #ffe2e9, #ffd3e0);
+      border: 5px solid white;
+      box-shadow: 0 20px 30px rgba(255,120,140,0.3);
+    }
+    .forgive-box {
+      transition: all 0.4s ease;
+    }
+    .dramatic-shake {
+      animation: shake 0.5s ease-in-out;
+    }
+    @keyframes shake {
+      0%,100%{ transform: translateX(0); }
+      20%{ transform: translateX(-20px); }
+      40%{ transform: translateX(20px); }
+      60%{ transform: translateX(-10px); }
+      80%{ transform: translateX(10px); }
+    }
+    /* Amazing heart animation for the gap */
+    .love-heart {
+      font-size: 5rem;
+      animation: heartGlow 2s ease-in-out infinite, float 4s ease-in-out infinite;
+      display: inline-block;
+      filter: drop-shadow(0 0 20px #ff5e7c);
+    }
+    @keyframes heartGlow {
+      0% { text-shadow: 0 0 10px #ff9bb6, 0 0 20px #ffb3c6; transform: scale(1); }
+      50% { text-shadow: 0 0 30px #ff5e7c, 0 0 50px #ffb3c6; transform: scale(1.1); }
+      100% { text-shadow: 0 0 10px #ff9bb6, 0 0 20px #ffb3c6; transform: scale(1); }
+    }
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    /* Video container styles */
+    .video-wrapper {
+      width: 100%;
+      background: #000;
+      border-radius: 1.5rem 1.5rem 0 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .video-wrapper video {
+      width: 100%;
+      height: auto;
+      max-height: 300px;
+      object-fit: contain;
+      background: #000;
+    }
+    /* Photo container styles - FIXED */
+    .photo-wrapper {
+      width: 100%;
+      height: 300px;
+      background: #f8f8f8;
+      border-radius: 1.5rem 1.5rem 0 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #f8f8f8;
+    }
+  </style>
+</head>
+<body class="text-gray-800 antialiased relative min-h-screen">
+
+<!-- I LOVE YOU MAYA BACKGROUND -->
+<div class="i-love-you-maya-bg" id="loveBackground"></div>
+
+<!-- main content -->
+<div class="relative z-10">
+
+<!-- navigation -->
+<header class="sticky top-4 z-50 container mx-auto px-4 max-w-6xl">
+  <nav class="glass-card-deep rounded-2xl shadow-xl px-6 py-4 flex justify-between items-center">
+    <div class="text-4xl font-dancing font-bold text-rose-400 drop-shadow">Maya, je t'aime</div>
+    <ul class="flex gap-2 md:gap-6 text-base font-medium">
+      <li><a href="#home" class="flex items-center gap-1 px-3 py-2 rounded-full hover:bg-rose-100 transition"><i class="fas fa-home text-rose-400 text-xl"></i><span class="hidden sm:inline text-base">home</span></a></li>
+      <li><a href="#groupchat" class="flex items-center gap-1 px-3 py-2 rounded-full hover:bg-rose-100 transition"><i class="fas fa-comments text-rose-400 text-xl"></i><span class="hidden sm:inline text-base">group chat</span></a></li>
+      <li><a href="#promises" class="flex items-center gap-1 px-3 py-2 rounded-full hover:bg-rose-100 transition"><i class="fas fa-star text-rose-400 text-xl"></i><span class="hidden sm:inline text-base">promises</span></a></li>
+      <li><a href="#moments" class="flex items-center gap-1 px-3 py-2 rounded-full hover:bg-rose-100 transition"><i class="fas fa-camera-retro text-rose-400 text-xl"></i><span class="hidden sm:inline text-base">our moments</span></a></li>
+      <li><a href="#final" class="flex items-center gap-1 px-3 py-2 rounded-full hover:bg-rose-100 transition"><i class="fas fa-heart text-rose-400 text-xl"></i><span class="hidden sm:inline text-base">forgive me</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="home" class="min-h-screen flex items-center justify-center px-4 pt-12 pb-20">
+    <div class="container max-w-5xl text-center">
+      <div class="relative w-44 h-44 mx-auto mb-6 heartbeat">
+        <span class="absolute inset-0 text-8xl filter drop-shadow-2xl opacity-90">❤️‍🩹</span>
+        <span class="absolute inset-0 text-8xl opacity-0 hover:opacity-100 transition-opacity duration-700">❤️</span>
+      </div>
+      <h1 class="font-dancing text-8xl md:text-9xl font-bold bg-gradient-to-r from-rose-400 to-sky-400 bg-clip-text text-transparent drop-shadow-lg mb-6">I'm sorry, Maya</h1>
+      <p class="text-3xl md:text-4xl font-light max-w-2xl mx-auto leading-relaxed">for the 3 hours of silence, and for not supporting you. I love you, and I will not repeat it again.</p>
+      <div class="flex flex-wrap justify-center gap-5 mt-12">
+        <button id="fullApologyBtn" class="group bg-rose-400 text-white px-12 py-5 rounded-full font-semibold text-xl shadow-xl hover:shadow-2xl hover:scale-105 transition-all"><i class="fas fa-book-open mr-2"></i> for youuu</button>
+        <a href="#groupchat" class="glass-card text-gray-700 px-12 py-5 rounded-full font-semibold text-xl border border-white/60 shadow-lg hover:bg-white/60 transition"><i class="fas fa-heart mr-2 text-rose-400"></i> about the group chat</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROUP CHAT SECTION -->
+  <section id="groupchat" class="py-24 px-4 bg-gradient-to-r from-pink-50/70 to-sky-50/70">
+    <div class="container max-w-5xl mx-auto">
+      <h2 class="font-dancing text-6xl md:text-7xl text-center text-rose-400 mb-8">the group chat moment</h2>
+      <p class="text-center text-2xl mb-16 max-w-2xl mx-auto">when you needed me, I stayed silent. I didn't support you. That hurt more than the hours of waiting.</p>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="bg-white/80 p-10 rounded-3xl shadow-2xl border border-pink-200 animate-[float_7s_ease-in-out_infinite]">
+          <i class="fas fa-user-friends text-6xl text-rose-400 mb-4"></i>
+          <h3 class="text-3xl font-dancing text-rose-500 mb-4">I should have spoken up</h3>
+          <p class="text-xl">In the group chat, when you said something and the others didn't respond well, I stayed quiet. I didn't defend you. I didn't say "I'm with Maya." I was a coward. You needed my support, and I froze. I'm so sorry I made you feel alone.</p>
+          <div class="mt-6 p-4 bg-rose-50 rounded-xl italic text-xl">"I'll never stay silent again when it comes to you."</div>
+        </div>
+        <div class="grid gap-5">
+          <div class="bg-white p-7 rounded-2xl flex gap-5 shadow-md text-xl">
+            <i class="fas fa-check-circle text-4xl text-rose-300"></i>
+            <div><span class="font-bold">what I should have done:</span> "i should have defended you ."</div>
+          </div>
+          <div class="bg-white p-7 rounded-2xl flex gap-5 shadow-md text-xl">
+            <i class="fas fa-times-circle text-4xl text-rose-300"></i>
+            <div><span class="font-bold">what I did:</span> said nothing, watched you feel unsupported.</div>
+          </div>
+          <div class="bg-white p-7 rounded-2xl flex gap-5 shadow-md hover:shadow-rose-200 transition text-xl">
+            <i class="fas fa-heart text-4xl text-rose-300"></i>
+            <div><span class="font-bold">what you deserve:</span> a partner who always has your back. I'll be that person.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISTAKE cards -->
+  <section id="mistake" class="py-24 px-4">
+    <div class="container max-w-6xl mx-auto">
+      <h2 class="font-dancing text-6xl md:text-7xl text-center text-gray-800 mb-16">the ways I hurt you</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="grid gap-6" id="mistakeList"></div>
+        <div class="bg-gradient-to-br from-rose-200 via-pink-100 to-sky-100 p-10 rounded-[3rem] shadow-2xl flex flex-col items-center">
+          <i class="fas fa-clock text-7xl text-rose-400 mb-4"></i>
+          <span class="text-8xl font-dancing text-rose-400">3h</span>
+          <p class="text-2xl text-center mt-4">waiting + silence in chat = double hurt</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMISES & THINGS I WON'T REPEAT -->
+  <section id="neverAgain" class="py-24 px-4 bg-white/50">
+    <div class="container max-w-5xl mx-auto">
+      <h2 class="font-dancing text-6xl md:text-7xl text-center text-rose-400 mb-6">promises & things I won't repeat</h2>
+      <p class="text-center text-2xl mb-12 max-w-2xl mx-auto">a promise to myself, and to you — these are the things I will never do again.</p>
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="flex justify-center">
+          <div class="w-80 h-80 rounded-full profile-placeholder flex items-center justify-center text-9xl shadow-2xl border-4 border-white">
+            <span class="text-9xl">🙋‍♂️</span>
+          </div>
+        </div>
+        <div>
+          <ul class="space-y-6 text-xl">
+            <li class="flex items-start gap-4 bg-white/80 p-6 rounded-2xl shadow-md border-l-8 border-rose-300">
+              <i class="fas fa-clock text-rose-400 text-3xl mt-1"></i>
+              <span><span class="font-bold text-rose-500 text-xl">never again</span> will I leave you waiting for hours without a message. If plans change, you'll be the first to know.</span>
+            </li>
+            <li class="flex items-start gap-4 bg-white/80 p-6 rounded-2xl shadow-md border-l-8 border-rose-300">
+              <i class="fas fa-comment-slash text-rose-400 text-3xl mt-1"></i>
+              <span><span class="font-bold text-rose-500 text-xl">never again</span> will I stay silent when someone dismisses you. I will always have your back.</span>
+            </li>
+            <li class="flex items-start gap-4 bg-white/80 p-6 rounded-2xl shadow-md border-l-8 border-rose-300">
+              <i class="fas fa-brain text-rose-400 text-3xl mt-1"></i>
+              <span><span class="font-bold text-rose-500 text-xl">never again</span> will I be thoughtless about your feelings. I will put myself in your shoes.</span>
+            </li>
+            <li class="flex items-start gap-4 bg-white/80 p-6 rounded-2xl shadow-md border-l-8 border-rose-300">
+              <i class="fas fa-people-arrows text-rose-400 text-3xl mt-1"></i>
+              <span><span class="font-bold text-rose-500 text-xl">never again</span> will I prioritize friends over you without communicating. You come first.</span>
+            </li>
+            <li class="flex items-start gap-4 bg-white/80 p-6 rounded-2xl shadow-md border-l-8 border-rose-300">
+              <i class="fas fa-heart-broken text-rose-400 text-3xl mt-1"></i>
+              <span><span class="font-bold text-rose-500 text-xl">never again</span> will I let you feel alone in a crowded chat. I'm your partner, always.</span>
+            </li>
+          </ul>
+          <div class="mt-8 text-right">
+            <span class="font-dancing text-5xl text-rose-400">— I promise</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMISES three-card -->
+  <section id="promises" class="py-24 px-4 bg-white/30">
+    <div class="container max-w-5xl mx-auto">
+      <h2 class="font-dancing text-6xl md:text-7xl text-center text-rose-400 mb-16">my solemn vows</h2>
+      <div class="grid md:grid-cols-3 gap-7" id="promiseGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== OUR MOMENTS – 3 photos first row, 2 videos second row with heart gap ===== -->
+  <section id="moments" class="py-24 px-4 bg-gradient-to-br from-rose-100/70 to-sky-100/70">
+    <div class="container max-w-6xl mx-auto">
+      <h2 class="font-dancing text-6xl md:text-7xl text-center text-rose-400 mb-4">our moments</h2>
+      <p class="text-center text-2xl mb-12">❤️ infinite love ❤️</p>
+      
+      <!-- First row: 3 photos (FIXED) -->
+      <div class="grid md:grid-cols-3 gap-8 mb-8" id="photosRow"></div>
+      
+      <!-- Second row: video, heart, video (ALREADY FIXED) -->
+      <div class="grid md:grid-cols-3 gap-8 items-stretch">
+        <!-- first video -->
+        <div id="video1Container" class="bg-white/80 rounded-3xl overflow-hidden shadow-xl border hover:scale-[1.02] transition flex flex-col"></div>
+        
+        <!-- center: amazing heart of love -->
+        <div class="flex justify-center items-center">
+          <div class="love-heart">❤️</div>
+        </div>
+        
+        <!-- second video -->
+        <div id="video2Container" class="bg-white/80 rounded-3xl overflow-hidden shadow-xl border hover:scale-[1.02] transition flex flex-col"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRAMATIC FORGIVENESS SECTION -->
+  <section id="final" class="py-24 px-4 relative">
+    <div class="absolute inset-0 bg-gradient-to-t from-pink-200 via-transparent to-sky-200 opacity-30 -z-10"></div>
+    <div class="container max-w-3xl mx-auto text-center">
+      <div class="glass-card-deep p-12 md:p-16 rounded-[4rem] shadow-2xl border-white forgive-box" id="forgiveBox">
+        <i class="fas fa-heart text-8xl text-rose-400 heartbeat mb-6"></i>
+        <h2 class="font-dancing text-7xl md:text-8xl text-rose-400 mb-4" id="forgiveTitle">forgive me?</h2>
+        <div id="randomILoveYou" class="text-4xl font-dancing text-rose-300 mb-8 animate-pulse">I love you, Maya</div>
+        <p class="text-2xl mb-10" id="forgiveMessage">I know I messed up — the silence, the group chat, not being your support. I want to earn back your trust.</p>
+        
+        <!-- YES / NO BUTTONS -->
+        <div id="forgiveButtons" class="flex justify-center gap-6 mb-6">
+          <button id="forgiveYes" class="bg-green-400 text-white text-2xl px-12 py-5 rounded-full font-semibold shadow-xl hover:scale-110 transition-all hover:bg-green-500 w-40">YES ❤️</button>
+          <button id="forgiveNo" class="bg-rose-400 text-white text-2xl px-12 py-5 rounded-full font-semibold shadow-xl hover:scale-110 transition-all hover:bg-rose-500 w-40">NO 💔</button>
+        </div>
+        
+        <!-- hidden final message -->
+        <div id="finalForgiveMessage" class="hidden text-3xl font-dancing text-rose-500 mt-6"></div>
+        <!-- reset button -->
+        <div id="resetForgive" class="hidden mt-4">
+          <button class="text-lg underline text-rose-400 hover:text-rose-600" onclick="resetForgiveness()">start over</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- footer -->
+<footer class="relative z-10 bg-rose-100/80 backdrop-blur-sm text-gray-700 pt-12 pb-6 mt-8 rounded-t-[4rem]">
+  <div class="container max-w-5xl mx-auto px-4 text-center">
+    <div class="font-dancing text-5xl text-rose-400 mb-3">Maya, I love you</div>
+    <p class="text-xl">this entire page is a love letter and an apology in one</p>
+    <hr class="border-rose-200 w-24 mx-auto my-6">
+    <p class="text-gray-500 text-base">with all my guilt · every pixel says i'm sorry</p>
+  </div>
+</footer>
+</div>
+
+<!-- confetti layer -->
+<div id="confettiLayer" class="fixed inset-0 pointer-events-none z-[200] overflow-hidden"></div>
+
+<script>
+(function() {
+  // generate random "I love you Maya" background
+  const bg = document.getElementById('loveBackground');
+  if (bg) {
+    const phrases = ['I love you Maya', 'Je t\'aime Maya', 'Maya I adore you', 'love you', 'Maya sorry', 'Maya je t\'aime', '❤️ Maya', 'Maya', 'I 💘 U', 'Maya forgive me', 'te amo Maya', 'ma chérie Maya'];
+    for (let i = 0; i < 42; i++) {
+      let span = document.createElement('span');
+      span.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+      span.style.position = 'absolute';
+      span.style.left = Math.random() * 90 + '%';
+      span.style.top = Math.random() * 90 + '%';
+      span.style.animationDelay = (Math.random() * 10) + 's';
+      span.style.fontSize = (Math.random() * 4 + 2.5) + 'rem';
+      span.style.opacity = 0.2 + Math.random() * 0.3;
+      bg.appendChild(span);
+    }
+  }
+
+  // mistake cards
+  const mistakeArr = [
+    { title: "i lied", desc: "said i'd study, disappeared for 3h.", icon: "fa-solid fa-face-frown", color: "bg-red-50 border-rose-200" },
+    { title: "no message", desc: "3 hours of silence while you waited.", icon: "fa-solid fa-bell-slash", color: "bg-orange-50 border-rose-200" },
+    { title: "group chat silence", desc: "didn't support you when you needed me.", icon: "fa-solid fa-comment-slash", color: "bg-yellow-50 border-rose-200" },
+    { title: "made you feel alone", desc: "both physically and socially.", icon: "fa-solid fa-heart-broken", color: "bg-purple-50 border-rose-200" }
+  ];
+  document.getElementById('mistakeList').innerHTML = mistakeArr.map(m => 
+    `<div class="${m.color} border-2 p-6 rounded-2xl flex gap-5 items-center hover:shadow-lg text-xl">
+      <i class="fas ${m.icon} text-4xl text-rose-400 w-12"></i>
+      <div><h4 class="font-bold text-2xl">${m.title}</h4><p class="text-xl">${m.desc}</p></div>
+    </div>`
+  ).join('');
+
+  // promise cards
+  const promiseArr = [
+    { title: "I'll always text back", desc: "No more 3-hour silences. Ever.", icon: "fa-regular fa-message", color: "bg-blue-50 border-sky-200" },
+    { title: "I'll defend you", desc: "In any group, anywhere, I'll have your back.", icon: "fa-solid fa-shield-heart", color: "bg-green-50 border-mint-200" },
+    { title: "You come first", desc: "Before friends, before distractions.", icon: "fa-solid fa-crown", color: "bg-pink-50 border-rose-200" }
+  ];
+  document.getElementById('promiseGrid').innerHTML = promiseArr.map(p =>
+    `<div class="${p.color} border-2 p-7 rounded-3xl text-center hover:-translate-y-2 transition">
+      <i class="fas ${p.icon} text-5xl text-rose-400 mb-4"></i>
+      <h3 class="text-2xl font-bold">${p.title}</h3>
+      <p class="mt-2 text-xl">${p.desc}</p>
+    </div>`
+  ).join('');
+
+  // ----- MOMENTS – LOAD FROM ASSETS FOLDER -----
+  // Put your files in the 'assets' folder with these names:
+  // photo1.jpg, photo2.jpg, photo3.jpg, video1.mp4, video2.mp4
+  
+  const photos = [
+    { src: 'photo1.jpg', caption: 'Our first photo', description: 'You were so happy that day. I loved that smile.' },
+    { src: 'photo2.jpg', caption: 'Traditional😍', description: 'The day i fell in love again..' },
+    { src: 'photo3.jpg', caption: 'mirror moment', description: 'Even in the mirror, all i saw was you.' }
+  ];
+  
+  const videos = [
+    { src: 'video1.mp4', caption: 'my whole heart ❤️.', description: 'As always, amazingly gorgeous, the one and only, my love.' },
+    { src: 'video2.mp4', caption: 'our special moment', description: 'We were so happy. wanna be sadhai estai with you.' }
+  ];
+
+  // Render photos row - FIXED with proper container
+  const photosRow = document.getElementById('photosRow');
+  photosRow.innerHTML = photos.map(p => `
+    <div class="bg-white/80 rounded-3xl overflow-hidden shadow-xl border hover:scale-[1.02] transition flex flex-col">
+      <div class="photo-wrapper">
+        <img src="${p.src}" alt="${p.caption}" onerror="this.src='https://via.placeholder.com/400x300?text=Photo+Not+Found';">
+      </div>
+      <div class="p-6">
+        <h3 class="font-dancing text-3xl text-rose-400">${p.caption}</h3>
+        <p class="text-xl text-gray-600 mt-2">${p.description}</p>
+      </div>
+    </div>
+  `).join('');
+
+  // Render first video container - ALREADY FIXED
+  document.getElementById('video1Container').innerHTML = `
+    <div class="video-wrapper">
+      <video controls>
+        <source src="${videos[0].src}" type="video/mp4">
+        Your browser does not support video.
+      </video>
+    </div>
+    <div class="p-6">
+      <h3 class="font-dancing text-3xl text-rose-400">${videos[0].caption}</h3>
+      <p class="text-xl text-gray-600 mt-2">${videos[0].description}</p>
+    </div>
+  `;
+
+  // Render second video container - ALREADY FIXED
+  document.getElementById('video2Container').innerHTML = `
+    <div class="video-wrapper">
+      <video controls>
+        <source src="${videos[1].src}" type="video/mp4">
+        Your browser does not support video.
+      </video>
+    </div>
+    <div class="p-6">
+      <h3 class="font-dancing text-3xl text-rose-400">${videos[1].caption}</h3>
+      <p class="text-xl text-gray-600 mt-2">${videos[1].description}</p>
+    </div>
+  `;
+
+  // random I love you
+  const loveDiv = document.getElementById('randomILoveYou');
+  if (loveDiv) {
+    const lovePhrases = ["I love you Maya", "Maya je t'aime", "Maya I adore you", "te amo Maya", "Maya you're my world", "Maya I'm sorry, I love you", "I 💕 you Maya", "Maya, my love"];
+    setInterval(() => {
+      loveDiv.style.opacity = '0.5';
+      setTimeout(() => {
+        loveDiv.innerText = lovePhrases[Math.floor(Math.random() * lovePhrases.length)];
+        loveDiv.style.opacity = '1';
+      }, 150);
+    }, 2800);
+  }
+
+  // ----- DRAMATIC YES/NO LOGIC -----
+  let noCount = 0;
+  const forgiveTitle = document.getElementById('forgiveTitle');
+  const forgiveMessage = document.getElementById('forgiveMessage');
+  const forgiveYes = document.getElementById('forgiveYes');
+  const forgiveNo = document.getElementById('forgiveNo');
+  const forgiveButtons = document.getElementById('forgiveButtons');
+  const finalMsgDiv = document.getElementById('finalForgiveMessage');
+  const resetDiv = document.getElementById('resetForgive');
+  const forgiveBox = document.getElementById('forgiveBox');
+
+  window.resetForgiveness = function() {
+    noCount = 0;
+    forgiveTitle.innerText = 'forgive me?';
+    forgiveMessage.innerText = 'I know I messed up — the silence, the group chat, not being your support. I want to earn back your trust.';
+    forgiveButtons.classList.remove('hidden');
+    finalMsgDiv.classList.add('hidden');
+    resetDiv.classList.add('hidden');
+    forgiveBox.classList.remove('dramatic-shake');
+    forgiveYes.disabled = false;
+    forgiveNo.disabled = false;
+    forgiveYes.classList.remove('opacity-50', 'cursor-not-allowed');
+    forgiveNo.classList.remove('opacity-50', 'cursor-not-allowed');
+  }
+
+  forgiveYes.addEventListener('click', function() {
+    forgiveTitle.innerText = 'thank you ❤️';
+    forgiveMessage.innerText = 'You have no idea how much this means to me. I will spend every day making it up to you.';
+    forgiveButtons.classList.add('hidden');
+    finalMsgDiv.classList.remove('hidden');
+    finalMsgDiv.innerHTML = 'I love you, Maya. Forever grateful.';
+    resetDiv.classList.remove('hidden');
+    launchConfetti(200);
+    forgiveYes.disabled = true; forgiveNo.disabled = true;
+  });
+
+  forgiveNo.addEventListener('click', function() {
+    noCount++;
+    forgiveBox.classList.add('dramatic-shake');
+    setTimeout(() => forgiveBox.classList.remove('dramatic-shake'), 500);
+
+    if (noCount === 1) {
+      forgiveMessage.innerText = 'Please? I really messed up, but I can change.';
+    } else if (noCount === 2) {
+      forgiveMessage.innerText = 'I know I hurt you. I’ll do anything to earn your trust back.';
+    } else if (noCount === 3) {
+      forgiveMessage.innerText = 'Last chance... I’m begging you. Give me one more chance?';
+    } else if (noCount >= 4) {
+      forgiveTitle.innerText = 'I understand...';
+      forgiveMessage.innerText = 'I will keep working on myself, and I’ll always love you. Even if you can’t forgive me now.';
+      forgiveButtons.classList.add('hidden');
+      finalMsgDiv.classList.remove('hidden');
+      finalMsgDiv.innerHTML = 'I’ll be here, waiting and improving. ❤️‍🩹';
+      resetDiv.classList.remove('hidden');
+      forgiveYes.disabled = true; forgiveNo.disabled = true;
+    }
+  });
+
+  // full apology button
+  document.getElementById('fullApologyBtn').addEventListener('click', function() {
+    const apologyWindow = window.open('', '_blank');
+    if (!apologyWindow) { alert('Please allow popups'); return; }
+    apologyWindow.document.write(`<!DOCTYPE html><html><head><title>My full apology to you, Maya</title><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet"><style>body{margin:0;padding:2rem;background:linear-gradient(145deg,#fff2f4 0%,#ffe9f0 100%);font-family:'Quicksand',sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;}.letter{max-width:700px;background:rgba(255,255,255,0.75);backdrop-filter:blur(16px);border-radius:3rem;padding:3rem 3.5rem;box-shadow:0 40px 60px rgba(255,150,170,0.3);border:2px solid rgba(255,255,255,0.8);animation:fadeIn 1s ease;}h1{font-family:'Dancing Script',cursive;font-size:4rem;color:#ff95a8;text-align:center;margin-top:0;}p{font-size:1.4rem;line-height:1.8;color:#2e2e2e;margin-bottom:1.8rem;border-left:6px solid #ffb6c1;padding-left:1.5rem;}.signature{font-family:'Dancing Script',cursive;font-size:2.8rem;color:#ff95a8;text-align:right;margin-top:2rem;}.back-link{text-align:center;margin-top:2rem;}.back-link a{color:#ff95a8;font-weight bold;text-decoration:none;font-size:1.4rem;}@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}</style></head><body><div class="letter"><h1>for you, Maya</h1><p>I know you're angry — and you should be. Yesterday I told you I'd study, but I got swept away with friends. Three hours. Three hours I left you hanging, waiting for a message that never came. I can't undo that, but I need you to know: it was never because you're not important. It was my own thoughtless distraction.</p><p>But there's something worse: in the group chat, when you expressed something and they were rude, I didn't defend you. I didn't took your side nor gali gare tiniharulai. I stayed quiet. I left you to face it alone. You needed me to be your partner, to show solidarity. Instead I was a bystander. I can only imagine how isolated that felt. I am sorry for everything my love .</p><p>You deserve someone who respects your time, someone who communicates. I failed that. I imagine you checking your phone, feeling forgotten. The guilt is crushing because I adore you, and I showed the opposite.</p><p>I'm not writing this to make excuses — I'm writing because I want to own my mistake completely. You're the first person I think of in the morning and the last at night. Hurting you is my biggest regret.</p><p>I promise this message isn't just words: I'm going to change. I'll set reminders, I'll be transparent. And I will never, ever stay silent when someone dismisses you. You deserve a partner who makes you feel safe and supported. I will become that person. I love you, Maya.</p><div class="signature">yours, with all my guilt</div><div class="back-link"><a href="#" onclick="window.close()">✕ close this page</a></div></div></body></html>`);
+    apologyWindow.document.close();
+  });
+
+  // confetti
+  function launchConfetti(count=150) {
+    const layer = document.getElementById('confettiLayer');
+    for (let i=0; i<count; i++) {
+      const c = document.createElement('div');
+      c.classList.add('confetti');
+      c.style.left = Math.random() * 100 + '%';
+      c.style.background = `hsl(${Math.random() * 30 + 340}, 80%, 70%)`;
+      c.style.width = Math.random() * 16 + 6 + 'px';
+      c.style.height = Math.random() * 16 + 6 + 'px';
+      layer.appendChild(c);
+      const anim = c.animate([
+        { transform: `translate(0,0) rotate(0deg)`, opacity: 1 },
+        { transform: `translate(${Math.random()*200-100}px, 120vh) rotate(${Math.random()*720}deg)`, opacity: 0 }
+      ], { duration: 3500 + Math.random()*2000, easing: 'cubic-bezier(0.2,0.9,0.3,1)' });
+      anim.onfinish = () => c.remove();
+    }
+  }
+
+  // smooth nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const id = this.getAttribute('href');
+      if (id === "#") return;
+      const el = document.querySelector(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
